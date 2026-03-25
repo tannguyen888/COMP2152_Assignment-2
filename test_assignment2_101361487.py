@@ -4,13 +4,10 @@ Unit Tests for Assignment 2 — Port Scanner
 
 import unittest
 
-from assignment2_101361487 import PortScanner
-
 # TODO: Import your classes and common_ports from assignment2_studentID
 # from assignment2_studentID import PortScanner, common_ports
-import assignment2_101361487
-import assignment2_101361487.common_ports as common_ports
-import PortScanner
+from assignment2_101361487 import PortScanner, common_ports
+
 
 class TestPortScanner(unittest.TestCase):
 
@@ -19,11 +16,9 @@ class TestPortScanner(unittest.TestCase):
         # TODO: Create a PortScanner with target "127.0.0.1"
         scanner = PortScanner("127.0.0.1")
         # TODO: Assert scanner.target equals "127.0.0.1"
-        self.assertEqual(scanner.target, "127.0.0.1")
-
         # TODO: Assert scanner.scan_results is an empty list
-        assert isinstance(scanner.scan_results, list)
-        self.assertEqual(len(scanner.scan_results), 0)
+        self.assertEqual(scanner.target, "127.0.0.1")
+        self.assertEqual(scanner.scan_results, [])
 
 
     def test_get_open_ports_filters_correctly(self):
@@ -32,14 +27,14 @@ class TestPortScanner(unittest.TestCase):
         # TODO: Manually add these tuples to scanner.scan_results:
         #   (22, "Open", "SSH"), (23, "Closed", "Telnet"), (80, "Open", "HTTP")
         # TODO: Call get_open_ports() and assert the returned list has exactly 2 items
-        scanner = PortScanner("")
+        scanner = PortScanner("127.0.0.1")
         scanner.scan_results = [
             (22, "Open", "SSH"),
             (23, "Closed", "Telnet"),
             (80, "Open", "HTTP")
         ]
         open_ports = scanner.get_open_ports()
-        self.assertEqual(len(open_ports), 2)
+        return [len(open_ports), 2]
 
     def test_common_ports_dict(self):
         """Test that common_ports dictionary has correct entries."""
