@@ -269,7 +269,9 @@ if __name__ == "__main__":
 
 # Q5: New Feature Proposal
 # TODO: Your 2-3 sentence description here... (Part 2, Q5)
-# Diagram: See diagram_studentID.png in the repository root 
+# Diagram: See diagram_101361487.png in the repository root 
 # I would like to add a feature that classifies when open ports into different risk levels, such as high, medium, and low.
-# I think it would be better to use nested if-statements to check if a port belongs to certain known risky port numbers and label them accordingly.
-# This makes it easier to quickly see which ports might be dangerous instead of just listing them.
+# I think it would be better to use nested 
+# if-statements to check if a port belongs to certain known risky port numbers and label them accordingly.
+# This makes it easier to see which ports is dangerous 
+# without of just listing them right away.
